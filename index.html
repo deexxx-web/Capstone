@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Real-Time Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen hidden">
+      <div class="chat-container">
+        <div class="sidebar">
+          <h3>Online Users</h3>
+          <ul id="users-list"></ul>
+        </div>
+      <div class="user profile">
+    
+
+      </div>
+        
+        <div class="chat-main">
+          <div class="chat-header">
+            <h2>🩻 <span id="current-user" contenteditable="true" title="Click to edit your name">Anonymous</span></h2>
+          </div>
+          <div class="messages-area" id="messages-area"></div>
+          <div class="message-input">
+            <input type="text" id="message-input" placeholder="Type your message..." autocomplete="off">
+            <button id="send-btn">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</body>
+</html>

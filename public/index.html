@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConnectHub - Real-Time Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+      <div class="login-box">
+        <h1>💬 ConnectHub</h1>
+        <p style="color: #64748b; margin-bottom: 25px; font-size: 14px;">Join the conversation and connect instantly</p>
+        <input type="text" id="username-input" placeholder="Enter your username" maxlength="20" autocomplete="off">
+        <button id="join-btn">Join Chat Room</button>
+        <p style="color: #94a3b8; margin-top: 20px; font-size: 12px;">💾 Your chat history is saved locally</p>
+      </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen hidden">
+      <div class="chat-container">
+        <div class="sidebar">
+          <h3>Online Users</h3>
+          <ul id="users-list"></ul>
+        </div>
+        
+        <div class="chat-main">
+          <div class="chat-header">
+            <h2>💬 Chat Room</h2>
+            <div style="display: flex; gap: 15px; align-items: center;">
+              <button id="clear-history-btn" style="padding: 6px 14px; background: rgba(255,255,255,0.2); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">Clear History</button>
+              <span id="current-user"></span>
+            </div>
+          </div>
+          
+          <div id="messages" class="messages"></div>
+          
+          <div id="typing-indicator" class="typing-indicator hidden"></div>
+          
+          <div class="message-input">
+            <input type="text" id="message-input" placeholder="Type your message..." autocomplete="off">
+            <button id="send-btn">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Clear history button handler
+    document.addEventListener('DOMContentLoaded', () => {
+      const clearBtn = document.getElementById('clear-history-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          if (confirm('Are you sure you want to clear chat history?')) {
+            clearHistory();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
